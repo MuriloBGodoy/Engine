@@ -1590,15 +1590,18 @@ h5 {
    era a do celular. Ela sumiu junto com o problema: ficava solta no meio da
    tela enquanto o gatilho estava no canto, e no celular tapava a página sem
    escurecer nada. */
+/* `top`, `right` e `max-height` vêm do componente, medidos a partir da
+   pílula (ver `medir` em RegionPicker.jsx), e o painel é portado para o
+   <body>. Ficavam aqui, cravados em `right: 16px; top: 60px`, e davam errado
+   dos dois jeitos: dentro dos headers, que têm `backdrop-blur`, o
+   `backdrop-filter` vira bloco de contenção e o `fixed` passava a valer pelo
+   header; e no layout de sidebar, sem blur, o painel ia para o canto da tela
+   enquanto a pílula ficava na coluna de conteúdo. */
 .region-pop {
   position: fixed;
-  right: 16px;
-  /* O header cresce com a barra de status no PWA; o painel acompanha. */
-  top: calc(60px + env(safe-area-inset-top));
   z-index: 999;
   width: 264px;
   max-width: calc(100vw - 32px);
-  max-height: calc(100vh - 100px);
   padding: 16px;
   border-radius: 16px;
   border: 1px solid var(--engine-border);
@@ -1608,13 +1611,6 @@ h5 {
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
-}
-
-/* Acima de 1024px o header é o de computador, mais alto. */
-@media (min-width: 1024px) {
-  .region-pop {
-    top: 70px;
-  }
 }
 
 .region-pop-title {

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useRegion } from "../hooks/RegionProvider";
@@ -32,10 +33,57 @@ export function RegionPicker({ compact = false, className = "" }) {
   const { t, i18n } = useTranslation();
   const { region, setRegion } = useRegion();
   const [open, setOpen] = useState(false);
+  const [caixa, setCaixa] = useState(null);
   const ref = useRef(null);
+  const popRef = useRef(null);
   // O mesmo corte que o Select usa para decidir folha x balão: os dois têm
   // de concordar, senão a folha do país abre dentro do balão da região.
   const celular = useMediaQuery("(max-width: 639px)");
+
+  /**
+   * Onde o balão vai parar. Ele é `position: fixed`, e por duas razões isso
+   * não bastava:
+   *
+   *   1. Os dois headers que seguram a pílula têm `backdrop-blur`, e
+   *      `backdrop-filter` cria BLOCO DE CONTENÇÃO para descendente
+   *      `position: fixed` — o painel se posicionava pelo header, não pela
+   *      tela. Mesma armadilha da dica de visitante em 21/08/2026, e a saída
+   *      é a mesma: portal no `body`.
+   *   2. Mesmo sem blur, ele estava cravado em `right: 16px; top: 70px`, o
+   *      canto da tela. No layout de sidebar a pílula fica na coluna de
+   *      conteúdo, longe desse canto, e o painel abria solto no meio do nada.
+   *
+   * Agora ele é medido a partir da pílula, como o balão do <Select>: alinhado
+   * pela direita dela, logo abaixo, preso à tela quando não cabe.
+   */
+  const LARGURA = 264; // a mesma de .region-pop
+
+  const medir = useCallback(() => {
+    const alvo = ref.current;
+    if (!alvo) return;
+    const r = alvo.getBoundingClientRect();
+    const direita = Math.min(
+      Math.max(window.innerWidth - r.right, 8),
+      Math.max(8, window.innerWidth - LARGURA - 8),
+    );
+    setCaixa({
+      top: r.bottom + 8,
+      right: direita,
+      maxHeight: Math.max(200, window.innerHeight - r.bottom - 24),
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open || celular) return undefined;
+    medir();
+    const aoMover = () => medir();
+    window.addEventListener("scroll", aoMover, true);
+    window.addEventListener("resize", aoMover);
+    return () => {
+      window.removeEventListener("scroll", aoMover, true);
+      window.removeEventListener("resize", aoMover);
+    };
+  }, [open, celular, medir]);
 
   // Voltar no Android fecha o painel, como o toque fora e o Esc.
   const close = useCallback(() => setOpen(false), []);
@@ -54,6 +102,9 @@ export function RegionPicker({ compact = false, className = "" }) {
       // ou estado não fazia nada, o painel só sumia. Ver
       // `data-engine-popover` em ui/Select.jsx.
       if (event.target?.closest?.("[data-engine-popover]")) return;
+      // O painel também é portado para o <body> (ver `medir`), então ele
+      // precisa ser perguntado à parte: pelo `ref` do picker ele seria "fora".
+      if (popRef.current?.contains(event.target)) return;
       if (ref.current && !ref.current.contains(event.target)) setOpen(false);
     };
     const onKey = (event) => {
@@ -167,14 +218,20 @@ export function RegionPicker({ compact = false, className = "" }) {
         </BottomSheet>
       )}
 
-      {open && !celular && (
-        <div className="region-pop">
-          <p className="region-pop-title">{t("region.title")}</p>
-          <p className="region-pop-hint">{t("region.hint")}</p>
-          {campos}
-          {limpar}
-        </div>
-      )}
+      {open && !celular && caixa &&
+        createPortal(
+          <div
+            ref={popRef}
+            className="region-pop"
+            style={{ top: caixa.top, right: caixa.right, maxHeight: caixa.maxHeight }}
+          >
+            <p className="region-pop-title">{t("region.title")}</p>
+            <p className="region-pop-hint">{t("region.hint")}</p>
+            {campos}
+            {limpar}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
