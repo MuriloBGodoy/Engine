@@ -47,6 +47,13 @@ export function RegionPicker({ compact = false, className = "" }) {
   useEffect(() => {
     if (!open || celular) return undefined;
     const onPointerDown = (event) => {
+      // A lista do <Select> é portada para o <body>, então no DOM ela não
+      // fica dentro deste `ref` — um clique numa opção caía aqui como
+      // "clique fora" e fechava o painel no `mousedown`, antes do `onClick`
+      // da opção rodar. Resultado: no computador e no tablet, escolher país
+      // ou estado não fazia nada, o painel só sumia. Ver
+      // `data-engine-popover` em ui/Select.jsx.
+      if (event.target?.closest?.("[data-engine-popover]")) return;
       if (ref.current && !ref.current.contains(event.target)) setOpen(false);
     };
     const onKey = (event) => {

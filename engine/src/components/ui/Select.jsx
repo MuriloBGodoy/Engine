@@ -432,6 +432,12 @@ export function Select({
         createPortal(
           <div
             ref={balaoRef}
+            /* Marca de "isto é um balão portado para o <body>".
+               Quem fecha ao clicar fora precisa dela: no DOM este nó não
+               está dentro do componente que o abriu, então um clique numa
+               opção parece um clique fora e fecha o painel de cima ANTES do
+               onClick da opção rodar. Ver RegionPicker.jsx. */
+            data-engine-popover=""
             style={{
               position: "fixed",
               left: caixa.left,
