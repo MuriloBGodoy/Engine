@@ -292,7 +292,7 @@ export function Buscar({ user = null }) {
         <label
           /* Alvo do guia (services/tour.js). */
           data-tour="search-input"
-          className="flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors focus-within:border-[var(--engine-accent)]"
+          className="engine-field flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors"
         >
           <SearchIcon size={18} className="shrink-0 text-[var(--engine-text-subtle)]" />
           <input

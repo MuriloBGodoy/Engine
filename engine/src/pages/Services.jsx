@@ -3261,7 +3261,7 @@ export function Services({ user, settings }) {
             <p className="mt-1 text-[13px] font-medium leading-5 text-[var(--engine-text-muted)]">
               {t("shop.browse.prosHint")}
             </p>
-            <label className="mt-3 flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors focus-within:border-[var(--engine-accent)]">
+            <label className="engine-field mt-3 flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors">
               <Search size={18} className="shrink-0 text-[var(--engine-text-subtle)]" />
               <input
                 value={query}
@@ -3350,7 +3350,7 @@ export function Services({ user, settings }) {
         </div>
 
         {/* Busca — sempre visível */}
-        <label className="order-1 flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors focus-within:border-[var(--engine-accent)] sm:order-none sm:mt-4">
+        <label className="engine-field order-1 flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors sm:order-none sm:mt-4">
           <Search size={18} className="shrink-0 text-[var(--engine-text-subtle)]" />
           <input
             value={query}

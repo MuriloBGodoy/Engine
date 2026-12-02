@@ -1246,7 +1246,7 @@ export function Settings({ user, settings, onSettingsUpdate }) {
       )}
 
       <div className="mx-auto max-w-2xl">
-        <label className="flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors focus-within:border-[var(--engine-accent)]">
+        <label className="engine-field flex h-12 items-center gap-3 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 transition-colors">
           <Search size={18} aria-hidden="true" className="shrink-0 text-[var(--engine-text-subtle)]" />
           <input
             id="settings-busca"

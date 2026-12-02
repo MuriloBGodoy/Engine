@@ -145,7 +145,7 @@ export function CarAddress({ car, slug, onSlug }) {
         </div>
       ) : (
         <div className="mt-1.5">
-          <div className="flex items-center gap-1.5 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-3 py-2 focus-within:border-[var(--engine-accent)]">
+          <div className="engine-field flex items-center gap-1.5 rounded-xl border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-3 py-2">
             <span className="shrink-0 text-[12.5px] text-[var(--engine-text-muted)]">/carro/</span>
             <input
               value={valor}

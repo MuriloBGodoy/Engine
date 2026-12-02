@@ -1623,7 +1623,7 @@ function PeopleSearchModal({
         </header>
 
         <div className="shrink-0 border-b border-[var(--engine-border)] p-3 sm:p-4">
-          <label className="flex h-11 items-center gap-2.5 rounded-full border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4 focus-within:border-[var(--engine-accent)]">
+          <label className="engine-field flex h-11 items-center gap-2.5 rounded-full border border-[var(--engine-border)] bg-[var(--engine-surface-2)] px-4">
             <Search size={16} className="shrink-0 text-[var(--engine-text-subtle)]" />
             <input
               value={query}
