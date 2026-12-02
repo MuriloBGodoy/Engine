@@ -20,3 +20,16 @@
 # O manifesto é o que o celular lê na hora de instalar o app na tela inicial.
 /manifest.webmanifest
   Cache-Control: public, max-age=0, must-revalidate
+
+# Tudo em /assets/ tem o hash do conteúdo no nome (os 170 arquivos do build;
+# conferido). Nome igual significa conteúdo igual, para sempre — mudou o
+# conteúdo, muda o nome, e o index.html novo aponta para o nome novo. Então
+# revalidar é trabalho jogado fora.
+#
+# Vinham com o padrão do Netlify, `max-age=14400, must-revalidate`: de quatro
+# em quatro horas a Cloudflare voltava a perguntar ao Netlify se o arquivo
+# mudou (`cf-cache-status: REVALIDATED` em 30/11/2026), para receber um 304
+# sobre um arquivo que não pode mudar. Com `immutable` a borda serve e não
+# pergunta mais — é o que faz a nuvem laranja valer o que prometia.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
